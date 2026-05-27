@@ -3,6 +3,7 @@
 use App\Http\Controllers\MahasiswaController;
 use App\Models\Bookshelf;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
 Route::get('/', function () {
     return view('welcome');
@@ -13,22 +14,48 @@ Route::get('/bookshelf', function () {
     return view('Bookshelf.index', compact('bookshelves'));
 });
 
+Route::get('/bookshelf/create', function () {
+    return view('Bookshelf.create');
+});
 
+Route::post('/bookshelf/store', function (Request $request) {
 
-// Route::get('/test', function(){
-//     return 'Hello World';
-// });
+    Bookshelf::create([
+        'code' => $request->code,
+        'name' => $request->name,
+    ]);
 
-// Route::get('/trial', function(){
-//     return 'Halaman dialihkan';
-// })->name('trial');
+    return redirect('/bookshelf');
 
-// Route::redirect('/test', '/trial');
+});
 
-// Route::view('/mhs', 'mahasiswa', ['nama' => 'Jhon Doe']);
+Route::get('/bookshelf/edit/{id}', function ($id) {
 
-// Route::get('/mhslagi/{nama?}', function($name = 'User'){
-//     return view('mahasiswa', ['nama' => $name]);
-// })->name('mahasiswa');
+    $bookshelf = Bookshelf::find($id);
 
-// Route::get('/data', [MahasiswaController::class, 'tampilData']);
+    return view('Bookshelf.edit', compact('bookshelf'));
+
+});
+
+Route::put('/bookshelf/update/{id}', function (Request $request, $id) {
+
+    $bookshelf = Bookshelf::find($id);
+
+    $bookshelf->update([
+        'code' => $request->code,
+        'name' => $request->name,
+    ]);
+
+    return redirect('/bookshelf');
+
+});
+
+Route::delete('/bookshelf/delete/{id}', function ($id) {
+
+    $bookshelf = Bookshelf::find($id);
+
+    $bookshelf->delete();
+
+    return redirect('/bookshelf');
+
+});
